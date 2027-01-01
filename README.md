@@ -147,6 +147,21 @@ LSB steganography is highly sensitive to video compression. If extraction fails,
 
 -----
 
+## 🖱️ Simple GUI (Windows)
+
+Install Python 3 and FFmpeg, then double-click `run.bat`. The first run creates a private `.venv` and installs `requirements-gui.txt` into it.
+
+  * **Hide** tab: put a message, picture or any file in a video, with an optional password.
+  * **Reveal** tab: read the message or save the file.
+
+The GUI uses its own engine, `cerberus_core.py`. It writes lossless H.264 (`.mkv` or `.mp4`), so the hidden bits survive, keeps the video's sound, encrypts with AES-256-GCM, and reads every new video back before saving it. It does not use Hamming codes. Its files and those made by `video_steganography.py` are **not interchangeable**.
+
+Output files are much larger than the original video. Converting or uploading them to a site that re-encodes destroys the hidden data.
+
+Tests: `.venv\Scripts\python -m unittest discover tests`
+
+-----
+
 ## 📂 Project Structure
 
 ```
